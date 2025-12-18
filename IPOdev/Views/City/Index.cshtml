@@ -1,0 +1,86 @@
+﻿@model List<IPOdev.DAL.Entities.City>
+@{
+    ViewData["Title"] = "Etiyopya'nın Şehirleri";
+    int sayac = 1;
+}
+
+
+
+<style>
+
+    .custom-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+        /* Başlık */
+        .custom-table thead th {
+            background: linear-gradient(90deg, #1e8e5f, #2fbf71);
+            color: white;
+            padding: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            border: none !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Satırlar */
+        .custom-table tbody tr {
+            background-color: #ffffff;
+            box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            /* Hover efekti */
+            .custom-table tbody tr:hover {
+                transform: translateY(-4px);
+                box-shadow: 0px 6px 16px rgba(0, 0, 0, 0.1);
+                background-color: #f3fff8;
+            }
+
+        /* Hücreler */
+        .custom-table td {
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 15px;
+            border: none !important;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+
+        /* İlk ve son hücrelere radius ekle */
+        .custom-table tbody tr td:first-child {
+            border-top-left-radius: 10px;
+            border-bottom-left-radius: 10px;
+        }
+
+        .custom-table tbody tr td:last-child {
+            border-top-right-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+</style>
+
+<table class="custom-table table align-middle text-center">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Etiyopya'nın Şehirleri</th>
+            <th>Açıklama</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            
+            <tr>
+                <td>@sayac</td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+            </tr>
+            sayac++;
+        }
+    </tbody>
+</table>

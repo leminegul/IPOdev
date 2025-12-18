@@ -1,0 +1,28 @@
+﻿@model List<IPOdev.DAL.Entities.Population>
+@{
+    ViewData["Title"] = "Etiyopya Nüfus Dağılımı";
+}
+
+<div class="d-flex justify-content-center mt-5">
+    <div class="w-100" style="max-width:400px;">
+        <div class="card shadow-sm">
+            <div class="card-header text-center bg-primary text-white">
+                <h4 class="mb-0">Etiyopya'nın Nüfus Dağılımı</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in Model)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@item.Year</span>
+                            <span>@item.Value.ToString("N0")</span>
+
+                        </li>
+                    }
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,67 @@
+﻿@model List<IPOdev.DAL.Entities.Place>
+@{
+    ViewData["Title"] = "Etiyopya Tarihi ve Turistik Yerler";
+}
+
+<style>
+
+    .tourist-box {
+        max-width: 700px;
+        margin: 40px auto;
+        background: #ffffff;
+        padding: 25px 30px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        font-family: 'Segoe UI', sans-serif;
+        border: 2px solid #e8f5e9;
+    }
+
+    .tourist-title {
+        text-align: center;
+        padding: 12px;
+        font-size: 24px;
+        font-weight: 700;
+        background: linear-gradient(90deg, #1e8e5f, #29b874);
+        color: white;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .tourist-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+        .tourist-list li {
+            background: #f3faf5;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            font-size: 17px;
+            color: #2c3e50;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+            transition: all 0.3s ease;
+            border-left: 5px solid #1e8e5f;
+        }
+
+            .tourist-list li:hover {
+                transform: translateX(8px);
+                background: #e6f7ef;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            }
+
+</style>
+
+
+<div class="tourist-box">
+    <h2 class="tourist-title">Etiyopya Tarihi ve Turistik Yerler</h2>
+
+    <ul class="tourist-list">
+        @foreach (var item in Model)
+        {
+            <li>@item.Title</li>
+        }
+    </ul>
+</div>

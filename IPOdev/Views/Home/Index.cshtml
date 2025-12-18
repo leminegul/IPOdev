@@ -1,0 +1,165 @@
+﻿@model IEnumerable<IPOdev.DAL.Entities.Slider>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+@{
+    ViewData["Title"] = "AnaSayfa";
+}
+
+<!-- STYLES -->
+<style>
+    .slider-img {
+        height: 650px;
+        object-fit: cover;
+        border-radius: 15px;
+    }
+
+    .info-badge {
+        background: #f3f7f0;
+        padding: 12px 18px;
+        border-left: 5px solid #2B8A3E;
+        margin-bottom: 10px;
+        border-radius: 6px;
+        font-size: 1.05rem;
+    }
+
+    .feature-card {
+        transition: transform .3s ease, box-shadow .3s ease;
+        border: none;
+        border-radius: 15px;
+    }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+    .feature-icon {
+        font-size: 2.8rem;
+        color: #0D6EFD;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .title-main {
+        color: blue;
+        font-weight: 700;
+    }
+</style>
+
+<!-- SLIDER -->
+<div id="homeSlider" class="carousel slide mb-5" data-bs-ride="carousel">
+
+    <div class="carousel-indicators">
+        @for (int i = 0; i < Model.Count(); i++)
+        {
+            <button type="button"
+                    data-bs-target="#homeSlider"
+                    data-bs-slide-to="@i"
+                    class="@(i == 0 ? "active" : "")">
+            </button>
+        }
+    </div>
+
+    <div class="carousel-inner">
+        @foreach (var item in Model)
+        {
+            <div class="carousel-item @(item == Model.FirstOrDefault() ? "active" : "")">
+                <img src="@item.Image" class="d-block w-100 slider-img" alt="Slider Image">
+
+                @if (!string.IsNullOrEmpty(item.Title))
+                {
+                    <div class="carousel-caption bg-dark bg-opacity-50 p-3 rounded">
+                        <h4>@item.Title</h4>
+                        <p>@item.Description</p>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<!-- Etiyopya HAKKINDA -->
+<div class="container my-5">
+    <div class="row g-4 align-items-center">
+
+        <!-- BAYRAK (DEĞİŞTİRİLDİ: ETİYOPYA) -->
+        <div class="col-lg-5">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/Flag_of_Ethiopia.svg"
+                 class="img-fluid rounded shadow" alt="Etiyopya Bayrağı">
+        </div>
+
+        <!-- METİN + BİLGİLER -->
+        <div class="col-lg-7">
+            <h2 class="title-main mb-3">Etiyopya Hakkında Kısa Bilgi</h2>
+
+            <p style="line-height:1.7; font-size:1.1rem;">
+                @ViewBag.Description
+            </p>
+
+            <div class="info-badge"><strong>🏙 Başkent:</strong>@ViewBag.capital</div>
+            <div class="info-badge"><strong>🌍 Konum:</strong> @ViewBag.location</div>
+            <div class="info-badge"><strong>👥 Nüfus:</strong> @ViewBag.population</div>
+            <div class="info-badge"><strong>💬 Resmi Dil:</strong> @ViewBag.officallanguage</div>
+            <div class="info-badge"><strong>🕌 Yerel Diller:</strong> @ViewBag.LocalLanguage</div>
+            <div class="info-badge"><strong>🌡 İklim:</strong> @ViewBag.Cliamte</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TURİSTİK YERLER - YENİ TASARIM -->
+<div class="container my-5">
+
+    <h2 class="text-center mb-4 title-main">Etiyopya’nın Öne Çıkan Yerleri</h2>
+
+    <div class="row g-4 justify-content-center">
+
+        <!-- MEROE -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card feature-card shadow p-3 h-100">
+                <div class="feature-icon">🏛</div>
+                <h5 class="text-center">Lalibela Kaynak Kiliseleri</h5>
+                <p class="text-center">
+                    Etiyopya'nın en ünlü tarihi alanlarından biri olan Lalibela’daki kayaya oyulmuş kiliseler,
+                    Ortodoks Hristiyanlık için büyük öneme sahiptir ve UNESCO Dünya Mirası listesindedir.
+                </p>
+            </div>
+        </div>
+
+        <!-- SANGANEB -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card feature-card shadow p-3 h-100">
+                <div class="feature-icon">🗼</div>
+                <h5 class="text-center">Simien Dağları Milli Parkı</h5>
+                <p class="text-center">
+                    Afrika'nın en etkileyici manzaralarına sahip olan Simien Dağları,
+                    endemik hayvan türleri ve yüksek rakımlı plato yapısıyla dikkat çeker.
+                </p>
+            </div>
+        </div>
+
+        <!-- KÜLTÜR -->
+        <div class="col-lg-4 col-md-6">
+            <div class="card feature-card shadow p-3 h-100">
+                <div class="feature-icon">🎶</div>
+                <h5 class="text-center">Axum Obeliskleri</h5>
+                <p class="text-center">
+                    Etiyopya'nın antik Axum Krallığı’ndan kalan bu anıtsal obeliskler,
+                    ülkenin köklü tarihini ve mimari mirasını temsil eder.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
